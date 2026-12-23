@@ -19,6 +19,24 @@ What actually relates to pay, performance and satisfaction at work? I used SQL t
 
 Some department-level results look like patterns at first, but the gaps are tiny. I read them as noise. The even spread also suggests that the dataset was generated for practice, so treat this as a demonstration of method and not as evidence about real workplaces.
 
+## A closer look at the results
+
+**Overtime and satisfaction.** Satisfaction differs by less than 0.1 points on average in every department, and the direction is not consistent.
+
+![Overtime and satisfaction by department](images/overtime_satisfaction.png)
+
+**Remote work and sick days.** Even comparing each department's highest group (rank 1) with its lowest (rank 5), the gap is under half a day.
+
+![Sick days by remote work level](images/remote_work_sick_days.png)
+
+**Training and performance.** Low, medium and high training levels all appear among the ten best-scoring groups, and the scores are almost the same.
+
+![Training level and performance](images/training_performance.png)
+
+**Salary outliers.** No salary in the table is more than 1.5 standard deviations above the average for its job and department, so there are no extreme cases.
+
+![Largest salary differences](images/salary_outliers.png)
+
 ## What the analysis covers
 
 The [notebook](employee_analysis.ipynb) has five sections: pay, work-life balance, engagement, resignation and retention, and diversity.
