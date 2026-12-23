@@ -1,45 +1,57 @@
-# Employment Performance Analysis Portfolio
+# Employee Performance Analysis with SQL
 
-![Employment Overview](Employment.png)
+What actually relates to pay, performance and satisfaction at work? I used SQL to test common assumptions against 100,000 employee records. Several of them did not hold.
 
-## **Introduction and Goal**
+**Stack:** SQL · DuckDB · Python · Jupyter
 
-This project explores workforce dynamics through comprehensive analyses of critical metrics such as engagement, productivity, and compensation. The goal is to uncover strategies that enhance workforce effectiveness, improve employee satisfaction, and drive organizational success in a competitive landscape.
+![Employment overview](Employment.png)
 
-## **Process and Tools**
+## What I found
 
-### **DuckDB for High-Performance Data Analysis**
+| Assumption | What the data shows |
+| --- | --- |
+| Education drives pay | Barely. Average monthly pay runs from 6,398 to 6,432 across all education levels. |
+| Job title drives pay | Yes. Averages run from 4,545 for technicians to 7,799 for engineers. |
+| Better performers earn more | Yes. Average pay rises at every step, from 5,422 at score 1 to 7,398 at score 5. |
+| Overtime lowers satisfaction | No. The average is 3.00 with overtime and 2.97 without. |
+| Remote work reduces sick days | No. The average stays between 6.97 and 7.04 days at every level of remote work. |
+| More training lifts performance | No. There is no measurable relationship. |
 
-This project leverages DuckDB's high-performance capabilities and advanced SQL features like Window Functions and Common Table Expressions (CTEs) to analyze and wrangle data effectively.
+Some department-level results look like patterns at first, but the gaps are tiny. I read them as noise. The even spread also suggests that the dataset was generated for practice, so treat this as a demonstration of method and not as evidence about real workplaces.
 
-#### **Key Benefits of DuckDB**:
+## What the analysis covers
 
-1. **Lightweight and Embedded**: DuckDB is serverless, making it easy to set up and use directly on your local machine.
-2. **High Performance**: Optimized for analytical queries, it can handle large datasets efficiently.
-3. **SQL Support**: Its advanced SQL dialect supports complex queries like joins, window functions, and more.
-4. **Integration**: DuckDB integrates seamlessly with Python and other analytical tools.
+The [notebook](employee_analysis.ipynb) has five sections: pay, work-life balance, engagement, resignation and retention, and diversity.
 
-### **Installation Instructions for DuckDB**
+| SQL technique | Where I used it |
+| --- | --- |
+| Window averages and standard deviation | Finding salaries far from the norm for the same job and department |
+| `RANK` and `ROW_NUMBER` | Comparing groups within each department |
+| `LAG` | Year-over-year change in headcount |
+| `COUNT(*) FILTER` | Counting new, current and leaving staff in one pass |
+| Common table expressions | Breaking multi-step questions into readable parts |
 
-Follow these steps to install and set up DuckDB on your system:
+**Why DuckDB?** It runs analytical SQL directly on a CSV file with no server to set up, which suits a dataset of this size.
 
-1. Install DuckDB via `pip`:
-   ```bash
-   pip install duckdb
-   ```
-2. Verify the installation:
-   ```bash
-   python -c "import duckdb; print(duckdb.__version__)"
-   ```
+## The data
 
-## **Dataset Information**
+Each row is one employee, with 20 columns covering role, pay, hours, training, satisfaction and resignation. There are nine departments and seven job titles.
 
-The analysis is based on a dataset that includes key metrics related to employment performance. Below is an overview of the data used in this project:
+![Dataset columns](data_info.png)
 
-### Data Overview:
+## Run it
 
-![Dataset Overview](data_info.png)
+```bash
+git clone https://github.com/Liao993/Employment_Performance_SQL.git
+cd Employment_Performance_SQL
+pip install duckdb jupyter
+jupyter notebook employee_analysis.ipynb
+```
 
-## **View More Projects**
+## Credit
 
-If you want to view this project and others in a more colorful and interactive way, please visit my [Data Portfolio](https://evening-colt-8b1.notion.site/f595dd3847084e6bbee23433c7118572?v=24103cd1dfd04f51951c0602ad5aadd5).
+The data is the [Employee Performance and Productivity dataset](https://www.kaggle.com/datasets/mexwell/employee-performance-and-productivity-data) on Kaggle.
+
+---
+
+Built by **Henry Liao**, data and analytics engineer. More projects on my [GitHub profile](https://github.com/Liao993), and I write about data and AI engineering on [Medium](https://medium.com/@lhungen).
